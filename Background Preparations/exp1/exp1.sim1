@@ -1,0 +1,77 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-72,-116" rotation="0" hflip="1" vflip="1" label="Uno-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="exp1.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="Hd44780" CircId="Hd44780-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-236,-244" rotation="0" hflip="1" vflip="1" label="Hd44780-2" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Led" CircId="Led-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-20,-208" rotation="0" hflip="1" vflip="1" label="Led-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" Grounded="false" Threshold="1.8 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
+
+<item itemtype="DcMotor" CircId="DcMotor-4" mainComp="false" Show_id="true" Show_Val="false" Pos="32,-160" rotation="0" hflip="1" vflip="1" label="DcMotor-4" idLabPos="-22,-48" labelrot="0" valLabPos="-14,36" valLabRot="0" RPM_Nominal="60 _RPM" Volt_Nominal="5 V" Resistance="100 Ω" />
+
+<item itemtype="Push" CircId="Push-5" mainComp="false" Show_id="false" Show_Val="false" Pos="28,144" rotation="0" hflip="1" vflip="1" label="Push-5" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+
+<item itemtype="Resistor" CircId="Resistor-11" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-260,12" rotation="90" hflip="1" vflip="1" label="Resistor-11" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
+
+<item itemtype="Led" CircId="Led-14" mainComp="false" Show_id="false" Show_Val="false" Pos="-300,16" rotation="90" hflip="1" vflip="1" label="Led-14" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Yellow" Grounded="false" Threshold="2.4 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
+
+<item itemtype="Dht22" CircId="Dht22-16" mainComp="false" Show_id="false" Show_Val="false" Pos="-144,72" rotation="0" hflip="1" vflip="1" label="Dht22-16" idLabPos="-28,-32" labelrot="0" valLabPos="-16,20" valLabRot="0" DHT22="DHT22" TempInc="0.5 °C" HumiInc="5 _%" />
+
+<item itemtype="Node" CircId="Node-9" mainComp="false" Pos="-212,20" />
+
+<item itemtype="Node" CircId="Node-10" mainComp="false" Pos="96,-160" />
+
+<item itemtype="Node" CircId="Node-12" mainComp="false" Pos="-220,68" />
+
+<item itemtype="Node" CircId="Node-13" mainComp="false" Pos="-260,-52" />
+
+<item itemtype="Node" CircId="Node-15" mainComp="false" Pos="-260,68" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="Hd44780-2-PinRS" endpinid="Uno-1-12" pointList="-220,-236,-220,4,-64,4" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Hd44780-2-PinEn" endpinid="Uno-1-11" pointList="-204,-236,-204,-4,-64,-4" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="Hd44780-2-dataPin4" endpinid="Uno-1-5" pointList="-164,-236,-164,-60,-64,-60" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Hd44780-2-dataPin5" endpinid="Uno-1-4" pointList="-156,-236,-156,-68,-64,-68" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Hd44780-2-dataPin6" endpinid="Uno-1-3" pointList="-148,-236,-148,-76,-64,-76" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Hd44780-2-dataPin7" endpinid="Uno-1-2" pointList="-140,-236,-140,-84,-64,-84" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Hd44780-2-PinRW" endpinid="Node-9-1" pointList="-212,-236,-212,20" />
+
+<item itemtype="Connector" uid="Connector-20" startpinid="Node-9-2" endpinid="Uno-1-GND2" pointList="-212,20,-64,20" />
+
+<item itemtype="Connector" uid="Connector-24" startpinid="Led-3-rPin" endpinid="Node-10-1" pointList="-4,-208,96,-208,96,-160" />
+
+<item itemtype="Connector" uid="Connector-25" startpinid="DcMotor-4-rPin" endpinid="Node-10-0" pointList="72,-160,96,-160" />
+
+<item itemtype="Connector" uid="Connector-26" startpinid="Node-10-2" endpinid="Uno-1-GND0" pointList="96,-160,96,-36,80,-36" />
+
+<item itemtype="Connector" uid="Connector-30" startpinid="Node-12-2" endpinid="Node-9-0" pointList="-220,68,-220,20,-212,20" />
+
+<item itemtype="Connector" uid="Connector-31" startpinid="Node-13-1" endpinid="Led-14-lPin" pointList="-260,-52,-300,-52,-300,0" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="Uno-1-6" endpinid="Node-13-0" pointList="-64,-52,-260,-52" />
+
+<item itemtype="Connector" uid="Connector-33" startpinid="Node-13-2" endpinid="Resistor-11-lPin" pointList="-260,-52,-260,-4" />
+
+<item itemtype="Connector" uid="Connector-34" startpinid="Led-14-rPin" endpinid="Node-15-1" pointList="-300,32,-300,68,-260,68" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="Resistor-11-rPin" endpinid="Node-15-0" pointList="-260,28,-260,68" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="Node-15-2" endpinid="Node-12-1" pointList="-260,68,-220,68" />
+
+<item itemtype="Connector" uid="Connector-85" startpinid="Dht22-16-inPin" endpinid="Uno-1-7" pointList="-180,68,-188,68,-188,-44,-64,-44" />
+
+<item itemtype="Connector" uid="Connector-86" startpinid="Uno-1-8" endpinid="Push-5-pinP0" pointList="-64,-28,-96,-28,-96,144,12,144" />
+
+<item itemtype="Connector" uid="Connector-87" startpinid="Uno-1-5V0" endpinid="Push-5-switch0pinN" pointList="80,-20,108,-20,108,144,44,144" />
+
+<item itemtype="Connector" uid="Connector-89" startpinid="Led-3-lPin" endpinid="Uno-1-10" pointList="-36,-208,-128,-208,-128,-12,-64,-12" />
+
+<item itemtype="Connector" uid="Connector-90" startpinid="DcMotor-4-lPin" endpinid="Uno-1-9" pointList="-8,-160,-112,-160,-112,-20,-64,-20" />
+
+</circuit>
