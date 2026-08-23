@@ -6,14 +6,12 @@
 
 <item itemtype="Resistor" CircId="Resistor-2" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="8,-348" rotation="0" hflip="1" vflip="1" label="Resistor-2" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="100 Ω" />
 
-<item itemtype="Led" CircId="Led-3" mainComp="false" Show_id="false" Show_Val="false" Pos="72,-348" rotation="0" hflip="1" vflip="1" label="Led-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Yellow" Grounded="true" Threshold="2.4 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
-
-<item itemtype="Ground" CircId="Ground-9" mainComp="false" Show_id="false" Show_Val="false" Pos="116,-208" rotation="0" hflip="1" vflip="1" label="Ground-9" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+<item itemtype="Led" CircId="Led-3" mainComp="false" Show_id="false" Show_Val="false" Pos="72,-348" rotation="0" hflip="1" vflip="1" label="Led-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Yellow" Grounded="false" Threshold="2.4 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
 
 <item itemtype="Connector" uid="Connector-12" startpinid="Uno-1-13" endpinid="Resistor-2-lPin" pointList="148,-384,-40,-384,-40,-348,-8,-348" />
 
 <item itemtype="Connector" uid="Connector-13" startpinid="Resistor-2-rPin" endpinid="Led-3-lPin" pointList="24,-348,56,-348" />
 
-<item itemtype="Connector" uid="Connector-14" startpinid="Uno-1-GND2" endpinid="Ground-9-Gnd" pointList="148,-376,116,-376,116,-224" />
+<item itemtype="Connector" uid="Connector-20" startpinid="Led-3-rPin" endpinid="Uno-1-GND2" pointList="88,-348,100,-348,100,-376,148,-376" />
 
 </circuit>

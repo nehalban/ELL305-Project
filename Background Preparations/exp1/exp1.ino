@@ -4,11 +4,10 @@
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 
 const int heaterPin = 6;
-const int ledPin = 10;
-const int dcFanPin = 9;
 const int tempSensorPin = 7;
 const int buttonPin = 8;
-
+const int dcFanPin = 9;
+const int coolingLedPin = 10;
 
 const float highTempLimit = 35.0;
 const float lowTempLimit = 20.0;
@@ -17,13 +16,12 @@ const float lowTempLimit = 20.0;
 DHT dht(tempSensorPin, DHTTYPE);
 
 void setup() {
-  // Do NOT use Serial.begin() in this setup, as it will interfere 
-  // with ledPin (TX) and dcFanPin (RX) on pins 1 and 0.
-  
   pinMode(heaterPin, OUTPUT);
-  pinMode(ledPin, OUTPUT);
   pinMode(dcFanPin, OUTPUT);
-  pinMode(buttonPin, INPUT); // Use INPUT_PULLUP if no external resistor is wired
+  pinMode(coolingLedPin, OUTPUT);
+  
+
+  pinMode(buttonPin, INPUT); 
   
   lcd.begin(16, 2);
   dht.begin();
@@ -34,44 +32,56 @@ void setup() {
 }
 
 void loop() {
-  // Read temperature as Celsius
+
+	if (digitalRead(buttonPin) == HIGH) {
+    // Force all outputs off
+    digitalWrite(heaterPin, LOW);
+    digitalWrite(dcFanPin, LOW);
+    digitalWrite(coolingLedPin, LOW);
+    
+    // Display override status
+    lcd.setCursor(0, 0);
+    lcd.print("System OFF      ");
+    lcd.setCursor(0, 1);
+    lcd.print("Override Active ");
+    
+    // Skip the rest of the loop
+    return; 
+  }
+
   float t = dht.readTemperature();
 
-  // Error handling
   if (isnan(t)) {
     lcd.setCursor(0, 0);
     lcd.print("Sensor Error!   ");
     return;
   }
 
-  // Display temperature
   lcd.setCursor(0, 0);
   lcd.print("Temp: ");
   lcd.print(t, 1);
   lcd.print(" C  ");
 
-  // Control Logic
   if (t > highTempLimit) {
-    // Exceeds upper threshold: Turn on cooling and indicator
-    digitalWrite(ledPin, HIGH);
+    digitalWrite(coolingLedPin, HIGH); 
     digitalWrite(dcFanPin, HIGH);
-    digitalWrite(heaterPin, LOW);
+    digitalWrite(heaterPin, LOW); // Heating LED turns off automatically via hardware
     
     lcd.setCursor(0, 1);
     lcd.print("Status: COOLING ");
   } 
   else if (t < lowTempLimit) {
-    // Falls below lower threshold: Turn on heating
-    digitalWrite(ledPin, LOW);
+    // Falls below lower threshold
+    digitalWrite(coolingLedPin, LOW);
     digitalWrite(dcFanPin, LOW);
-    digitalWrite(heaterPin, HIGH);
+    digitalWrite(heaterPin, HIGH); // Turns on both Heater and Heating LED
     
     lcd.setCursor(0, 1);
     lcd.print("Status: HEATING ");
   } 
   else {
-    // In the "Goldilocks" zone (between 20.0 and 35.0)
-    digitalWrite(ledPin, LOW);
+    // Normal range
+    digitalWrite(coolingLedPin, LOW);
     digitalWrite(dcFanPin, LOW);
     digitalWrite(heaterPin, LOW);
     
@@ -79,5 +89,10 @@ void loop() {
     lcd.print("Status: NORMAL  ");
   }
 
-  delay(300); 
+  // Example button read logic (Active HIGH)
+  if (digitalRead(buttonPin) == HIGH) {
+    // Add any manual override or threshold adjustment logic here
+  }
+
+  delay(1000); 
 }
