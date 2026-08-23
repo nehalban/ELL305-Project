@@ -1,12 +1,12 @@
 <circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
 
 <item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-156,-164" rotation="0" hflip="1" vflip="1" label="Uno-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
-<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="exp2 - adv.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
 </item>
 
 <item itemtype="Hd44780" CircId="Hd44780-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-124,-212" rotation="0" hflip="1" vflip="1" label="Hd44780-2" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
 
-<item itemtype="KeyPad" CircId="KeyPad-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-296,-168" rotation="0" hflip="1" vflip="1" label="KeyPad" idLabPos="-8,-16" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="5" Cols="4" Key_Labels="()√H789/456*123-0.&#x3D+" />
+<item itemtype="KeyPad" CircId="KeyPad-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-292,-168" rotation="0" hflip="1" vflip="1" label="KeyPad" idLabPos="-8,-16" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="6" Cols="4" Key_Labels="²√CA()%H789/456*123-0.&#x3D+" />
 
 <item itemtype="Connector" uid="Connector-8" startpinid="Hd44780-2-dataPin7" endpinid="Uno-1-A5" pointList="-28,-204,-28,-148,-4,-148" />
 
@@ -22,22 +22,24 @@
 
 <item itemtype="Connector" uid="Connector-14" startpinid="Hd44780-2-PinRW" endpinid="Uno-1-GND0" pointList="-100,-204,-100,-84,-4,-84" />
 
-<item itemtype="Connector" uid="Connector-23" startpinid="KeyPad-3-Pin0" endpinid="Uno-1-0" pointList="-232,-160,-164,-160,-164,-148,-148,-148" />
+<item itemtype="Connector" uid="Connector-42" startpinid="KeyPad-3-Pin6" endpinid="Uno-1-13" pointList="-292,-64,-292,-36,-148,-36" />
 
-<item itemtype="Connector" uid="Connector-24" startpinid="KeyPad-3-Pin1" endpinid="Uno-1-1" pointList="-232,-144,-168,-144,-168,-140,-148,-140" />
+<item itemtype="Connector" uid="Connector-43" startpinid="KeyPad-3-Pin7" endpinid="Uno-1-12" pointList="-276,-64,-276,-44,-148,-44" />
 
-<item itemtype="Connector" uid="Connector-26" startpinid="KeyPad-3-Pin2" endpinid="Uno-1-2" pointList="-232,-128,-228,-128,-228,-132,-148,-132" />
+<item itemtype="Connector" uid="Connector-44" startpinid="KeyPad-3-Pin8" endpinid="Uno-1-11" pointList="-260,-64,-260,-52,-148,-52" />
 
-<item itemtype="Connector" uid="Connector-27" startpinid="KeyPad-3-Pin3" endpinid="Uno-1-3" pointList="-232,-112,-224,-112,-224,-124,-148,-124" />
+<item itemtype="Connector" uid="Connector-45" startpinid="KeyPad-3-Pin9" endpinid="Uno-1-10" pointList="-244,-64,-244,-60,-148,-60" />
 
-<item itemtype="Connector" uid="Connector-28" startpinid="KeyPad-3-Pin4" endpinid="Uno-1-4" pointList="-232,-96,-216,-96,-216,-116,-148,-116" />
+<item itemtype="Connector" uid="Connector-46" startpinid="KeyPad-3-Pin5" endpinid="Uno-1-9" pointList="-228,-80,-228,-68,-148,-68" />
 
-<item itemtype="Connector" uid="Connector-29" startpinid="KeyPad-3-Pin8" endpinid="Uno-1-5" pointList="-248,-80,-248,-76,-208,-76,-208,-108,-148,-108" />
+<item itemtype="Connector" uid="Connector-47" startpinid="KeyPad-3-Pin4" endpinid="Uno-1-8" pointList="-228,-96,-220,-96,-220,-76,-148,-76" />
 
-<item itemtype="Connector" uid="Connector-30" startpinid="KeyPad-3-Pin7" endpinid="Uno-1-6" pointList="-264,-80,-264,-68,-200,-68,-200,-100,-148,-100" />
+<item itemtype="Connector" uid="Connector-48" startpinid="KeyPad-3-Pin3" endpinid="Uno-1-7" pointList="-228,-112,-212,-112,-212,-92,-148,-92" />
 
-<item itemtype="Connector" uid="Connector-31" startpinid="KeyPad-3-Pin6" endpinid="Uno-1-7" pointList="-280,-80,-280,-60,-192,-60,-192,-92,-148,-92" />
+<item itemtype="Connector" uid="Connector-49" startpinid="KeyPad-3-Pin2" endpinid="Uno-1-6" pointList="-228,-128,-204,-128,-204,-100,-148,-100" />
 
-<item itemtype="Connector" uid="Connector-32" startpinid="KeyPad-3-Pin5" endpinid="Uno-1-8" pointList="-296,-80,-296,-52,-184,-52,-184,-76,-148,-76" />
+<item itemtype="Connector" uid="Connector-50" startpinid="KeyPad-3-Pin1" endpinid="Uno-1-5" pointList="-228,-144,-196,-144,-196,-108,-148,-108" />
+
+<item itemtype="Connector" uid="Connector-51" startpinid="KeyPad-3-Pin0" endpinid="Uno-1-4" pointList="-228,-160,-188,-160,-188,-116,-148,-116" />
 
 </circuit>

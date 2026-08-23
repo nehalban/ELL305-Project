@@ -89,10 +89,5 @@ void loop() {
     lcd.print("Status: NORMAL  ");
   }
 
-  // Example button read logic (Active HIGH)
-  if (digitalRead(buttonPin) == HIGH) {
-    // Add any manual override or threshold adjustment logic here
-  }
-
   delay(1000); 
 }
