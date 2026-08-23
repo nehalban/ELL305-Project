@@ -1,5 +1,4 @@
 
-
 > [!info] Experiment
 > **Topic:** Arduino-Based Temperature Controller  
 > **Sensors:** DHT22 Temperature Sensor  
@@ -82,15 +81,17 @@ The resulting actuator behavior is:
 
 This creates an **inactive deadband** between 20 °C and 35 °C in which neither actuator is active.
 
+![[Mermaid flowchart.png]]
+
 ---
 
 ## 5. Circuit Diagram
 
 The following schematic represents the functional circuit used in the simulation.
 
-### TikZJax / CircuitikZ
+### CircuitikZ
 
-```tikz
+```latex
 \usepackage{circuitikz}
 
 \begin{document}
@@ -472,13 +473,7 @@ Status: HEATING
 ```
 
 **Simulation:**
-
-> [!example] Insert simulation screenshot
-> Replace this callout with your SimulIDE screenshot.
->
-> `![[heating-state.png]]`
-
----
+![[heating state.png]]
 
 ### 9.2 Normal Operating State
 
@@ -506,11 +501,7 @@ Status: NORMAL
 Both the fan and heater remain OFF.
 
 **Simulation:**
-
-> [!example] Insert simulation screenshot
-> Replace this callout with your SimulIDE screenshot.
->
-> `![[normal-state.png]]`
+![[normal state.png]]
 
 ---
 
@@ -540,11 +531,7 @@ Status: COOLING
 ```
 
 **Simulation:**
-
-> [!example] Insert simulation screenshot
-> Replace this callout with your SimulIDE screenshot.
->
-> `![[cooling-state.png]]`
+![[cooling state.png]]
 
 ---
 
@@ -557,6 +544,8 @@ Status: COOLING
 | 40 °C | COOLING | ON | OFF | ON |
 
 The three simulations verify that the controller transitions between the expected operating states according to the programmed temperature thresholds.
+
+![[kill switch.png]]
 
 ---
 
