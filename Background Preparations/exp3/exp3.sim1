@@ -1,0 +1,117 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-112,-148" rotation="0" hflip="1" vflip="1" label="Uno-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="exp3.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="Potentiometer" CircId="Potentiometer-2" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="160,-52" rotation="0" hflip="1" vflip="1" label="Frequency" idLabPos="-19.6939,-45.0371" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="505 Ω" Slider="false" Scale="1" />
+
+<item itemtype="opAmp" CircId="opAmp-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-128,-192" rotation="0" hflip="1" vflip="1" label="opAmp-4" idLabPos="-16,-32" labelrot="0" valLabPos="-16,20" valLabRot="0" Gain="1000" Out_Imped="1e-09 Ω" Power_Pins="false" Switch_Pins="false" Volt_Pos="12 V" Volt_Neg="-12 V" />
+
+<item itemtype="Ks0108" CircId="Ks0108-5" mainComp="false" Show_id="true" Show_Val="false" Pos="-220,-340" rotation="0" hflip="1" vflip="1" label="Ks0108-5" idLabPos="-12.557,-68.6481" labelrot="0" valLabPos="-16,20" valLabRot="0" CS_Active_Low="false" />
+
+<item itemtype="Potentiometer" CircId="Potentiometer-7" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="160,-116" rotation="0" hflip="1" vflip="1" label="Amplitude" idLabPos="-22.3804,-45.3729" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="902 Ω" Slider="false" Scale="1" />
+
+<item itemtype="Switch" CircId="Switch-13" mainComp="false" Show_id="false" Show_Val="false" Pos="-208,-148" rotation="0" hflip="1" vflip="1" label="Switch-13" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" DT="false" Poles="1" />
+
+<item itemtype="Switch" CircId="Switch-14" mainComp="false" Show_id="false" Show_Val="false" Pos="-148,-152" rotation="0" hflip="1" vflip="1" label="Switch-14" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" DT="false" Poles="1" />
+
+<item itemtype="Resistor" CircId="Resistor-16" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-140,-108" rotation="0" hflip="1" vflip="1" label="Resistor-16" idLabPos="-16,-24" labelrot="0" valLabPos="-9.50253,-21.6422" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Capacitor" CircId="Capacitor-17" mainComp="false" ShowProp="Capacitance" Show_id="false" Show_Val="true" Pos="-208,-108" rotation="0" hflip="1" vflip="1" label="Capacitor-17" idLabPos="-16,-24" labelrot="0" valLabPos="-11.8078,-22.1245" valLabRot="0" Capacitance="100 nF" Resistance="1 µΩ" InitVolt="0 V" ReaStep="0 ns" />
+
+<item itemtype="Oscope" CircId="Oscope-64" mainComp="false" Show_id="false" Show_Val="false" Pos="216,-320" rotation="0" hflip="1" vflip="1" label="Oscope-64" idLabPos="-90,-100" labelrot="0" valLabPos="-16,20" valLabRot="0" Basic_X="135 _px" Basic_Y="135 _px" BufferSize="600000" connectGnd="true" InputImped="10 MΩ" TimDiv="1000000000" TimPos="0,0,0,0," VolDiv="1,1,1,1," Tunnels=",,,," Trigger="4" Filter="0.1 V" AutoSC="4" Tracks="1" HideCh="false,false,false,false," VolPos="0,0,0,0," />
+
+<item itemtype="Node" CircId="Node-15" mainComp="false" Pos="-236,-152" />
+
+<item itemtype="Node" CircId="Node-18" mainComp="false" Pos="-236,-108" />
+
+<item itemtype="Node" CircId="Node-19" mainComp="false" Pos="-172,-108" />
+
+<item itemtype="Node" CircId="Node-63" mainComp="false" Pos="-92,-192" />
+
+<item itemtype="Node" CircId="Node-67" mainComp="false" Pos="108,-68" />
+
+<item itemtype="Node" CircId="Node-69" mainComp="false" Pos="216,-52" />
+
+<item itemtype="Node" CircId="Node-71" mainComp="false" Pos="216,-116" />
+
+<item itemtype="Node" CircId="Node-78" mainComp="false" Pos="-180,-164" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Potentiometer-7-PinM" endpinid="Uno-1-A1" pointList="160,-100,40,-100" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Potentiometer-2-PinM" endpinid="Uno-1-A0" pointList="160,-36,80,-36,80,-92,40,-92" />
+
+<item itemtype="Connector" uid="Connector-23" startpinid="Switch-13-pinP0" endpinid="Node-15-0" pointList="-224,-148,-236,-148,-236,-152" />
+
+<item itemtype="Connector" uid="Connector-27" startpinid="Capacitor-17-lPin" endpinid="Node-18-1" pointList="-224,-108,-236,-108" />
+
+<item itemtype="Connector" uid="Connector-28" startpinid="Node-15-2" endpinid="Node-18-0" pointList="-236,-152,-236,-108" />
+
+<item itemtype="Connector" uid="Connector-31" startpinid="Node-19-1" endpinid="opAmp-4-inputNinv" pointList="-172,-108,-172,-200,-152,-200" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="Capacitor-17-rPin" endpinid="Node-19-0" pointList="-192,-108,-172,-108" />
+
+<item itemtype="Connector" uid="Connector-33" startpinid="Node-19-2" endpinid="Resistor-16-lPin" pointList="-172,-108,-156,-108" />
+
+<item itemtype="Connector" uid="Connector-59" startpinid="Switch-13-switch0pinN" endpinid="Uno-1-4" pointList="-192,-148,-184,-148,-184,-100,-104,-100" />
+
+<item itemtype="Connector" uid="Connector-132" startpinid="Ks0108-5-PinCs1" endpinid="Uno-1-A2" pointList="-260,-284,-260,-248,-316,-248,-316,-428,84,-428,84,-108,40,-108" />
+
+<item itemtype="Connector" uid="Connector-133" startpinid="Ks0108-5-PinCs2" endpinid="Uno-1-A3" pointList="-268,-284,-268,-256,-308,-256,-308,-420,76,-420,76,-116,40,-116" />
+
+<item itemtype="Connector" uid="Connector-135" startpinid="Uno-1-A4" endpinid="Ks0108-5-PinDC" pointList="40,-124,68,-124,68,-252,-172,-252,-172,-284" />
+
+<item itemtype="Connector" uid="Connector-146" startpinid="Ks0108-5-dataPin7" endpinid="Uno-1-13" pointList="-252,-284,-252,-236,-316,-236,-316,-20,-104,-20" />
+
+<item itemtype="Connector" uid="Connector-162" startpinid="Ks0108-5-dataPin6" endpinid="Uno-1-12" pointList="-244,-284,-244,-228,-308,-228,-308,-28,-104,-28" />
+
+<item itemtype="Connector" uid="Connector-174" startpinid="Ks0108-5-dataPin5" endpinid="Uno-1-11" pointList="-236,-284,-236,-220,-300,-220,-300,-36,-104,-36" />
+
+<item itemtype="Connector" uid="Connector-176" startpinid="Ks0108-5-dataPin4" endpinid="Uno-1-10" pointList="-228,-284,-228,-212,-292,-212,-292,-44,-104,-44" />
+
+<item itemtype="Connector" uid="Connector-183" startpinid="Ks0108-5-dataPin3" endpinid="Uno-1-9" pointList="-220,-284,-220,-204,-284,-204,-284,-52,-104,-52" />
+
+<item itemtype="Connector" uid="Connector-190" startpinid="Ks0108-5-dataPin2" endpinid="Uno-1-8" pointList="-212,-284,-212,-196,-276,-196,-276,-60,-104,-60" />
+
+<item itemtype="Connector" uid="Connector-197" startpinid="Ks0108-5-dataPin1" endpinid="Uno-1-7" pointList="-204,-284,-204,-188,-268,-188,-268,-76,-104,-76" />
+
+<item itemtype="Connector" uid="Connector-199" startpinid="Ks0108-5-dataPin0" endpinid="Uno-1-6" pointList="-196,-284,-196,-180,-260,-180,-260,-84,-104,-84" />
+
+<item itemtype="Connector" uid="Connector-214" startpinid="opAmp-4-output" endpinid="Node-63-0" pointList="-104,-192,-92,-192" />
+
+<item itemtype="Connector" uid="Connector-215" startpinid="Node-63-2" endpinid="opAmp-4-inputInv" pointList="-92,-192,-92,-172,-152,-172,-152,-184" />
+
+<item itemtype="Connector" uid="Connector-219" startpinid="Node-63-1" endpinid="Oscope-64-Pin0" pointList="-92,-192,-92,-368,128,-368" />
+
+<item itemtype="Connector" uid="Connector-228" startpinid="Potentiometer-2-PinB" endpinid="Node-69-0" pointList="176,-52,216,-52" />
+
+<item itemtype="Connector" uid="Connector-230" startpinid="Uno-1-5V0" endpinid="Node-69-1" pointList="40,-52,72,-52,72,-28,216,-28,216,-52" />
+
+<item itemtype="Connector" uid="Connector-231" startpinid="Node-67-2" endpinid="Potentiometer-2-PinA" pointList="108,-68,108,-52,144,-52" />
+
+<item itemtype="Connector" uid="Connector-233" startpinid="Node-67-1" endpinid="Uno-1-GND0" pointList="108,-68,40,-68" />
+
+<item itemtype="Connector" uid="Connector-237" startpinid="Node-69-2" endpinid="Node-71-0" pointList="216,-52,216,-116" />
+
+<item itemtype="Connector" uid="Connector-238" startpinid="Node-71-2" endpinid="Potentiometer-7-PinB" pointList="216,-116,176,-116" />
+
+<item itemtype="Connector" uid="Connector-239" startpinid="Ks0108-5-PinRst" endpinid="Node-71-1" pointList="-276,-284,-276,-264,-324,-264,-324,-436,108,-436,108,-180,216,-180,216,-116" />
+
+<item itemtype="Connector" uid="Connector-240" startpinid="Potentiometer-7-PinA" endpinid="Node-67-0" pointList="144,-116,108,-116,108,-68" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Switch-14-switch0pinN" endpinid="Uno-1-2" pointList="-132,-152,-124,-152,-124,-116,-104,-116" />
+
+<item itemtype="Connector" uid="Connector-118" startpinid="Resistor-16-rPin" endpinid="Uno-1-3" pointList="-124,-108,-104,-108" />
+
+<item itemtype="Connector" uid="Connector-259" startpinid="Ks0108-5-PinEn" endpinid="Uno-1-5" pointList="-188,-284,-188,-172,-252,-172,-252,-92,-104,-92" />
+
+<item itemtype="Connector" uid="Connector-260" startpinid="Node-18-2" endpinid="Uno-1-GND2" pointList="-236,-108,-236,-12,-104,-12" />
+
+<item itemtype="Connector" uid="Connector-264" startpinid="Switch-14-pinP0" endpinid="Node-78-0" pointList="-164,-152,-164,-164,-180,-164" />
+
+<item itemtype="Connector" uid="Connector-265" startpinid="Node-78-2" endpinid="Node-15-1" pointList="-180,-164,-236,-164,-236,-152" />
+
+<item itemtype="Connector" uid="Connector-266" startpinid="Node-78-1" endpinid="Ks0108-5-PinRW" pointList="-180,-164,-180,-284" />
+
+</circuit>
