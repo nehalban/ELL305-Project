@@ -13,9 +13,12 @@ instruction in the ELL305: Computer Architecture course. I am also
 deeply grateful to my TA, Utkarsh Roy, for his continuous lab guidance
 during the experimental design and simulation process.
 
-Furthermore, I express my deep gratitude to the Dept of Electrical Engg
-and IIT Delhi for the provision and use of their resources, which made
-this practical exploration possible.
+Furthermore, I express my deep gratitude to the Department of Electrical
+Engineering and IIT Delhi for the provision and use of their resources,
+which made this practical exploration possible.
+
+The source code and LaTeX files for this project are available at:
+<https://github.com/nehalban/ELL305-Project>
 
 # Background Preparations
 
@@ -25,18 +28,19 @@ this practical exploration possible.
 acronym-form="singular+short"} to a digital I/O pin of Arduino to create
 a flasher.
 
-**Apparatus:** Arduino Board, Bread Board, LED, $100\,\Omega$ Resistor,
+**Apparatus:** Arduino Board, breadboard, LED, $100\,\Omega$ resistor,
 and Jumper Wires.
 
 **Approach & Methodology:**\
-The experiment demonstrates basic hardware interfacing and digital
-output control using the Arduino development environment. A yellow LED
-is connected to digital pin 13 of the Arduino via a $100\,\Omega$
-current-limiting resistor. The circuit is completed by connecting the
-LED's cathode to the Arduino ground (GND). The microcontroller is
-programmed via a sketch to continuously alternate the state of pin 13
-between HIGH (5V) and LOW (0V), separated by 1000-millisecond delays to
-create a visible blinking effect.
+The experiment demonstrates basic hardware interfacing and
+[gpio]{acronym-label="gpio" acronym-form="singular+short"} control using
+the Arduino development environment. A yellow LED is connected to
+digital pin 13 of the Arduino via a $100\,\Omega$ current-limiting
+resistor. The circuit is completed by connecting the LED's cathode to
+the Arduino ground (GND). The microcontroller is programmed via a sketch
+to continuously alternate the state of pin 13 between HIGH (5 V) and LOW
+(0 V), separated by 1000-millisecond delays to create a visible blinking
+effect.
 
 **Assumptions & Simulation Substitutions:**\
 To adapt the physical laboratory apparatus to the SimulIDE software
@@ -46,9 +50,18 @@ environment, the following structural substitutions were made:
   substituted with direct, ideal node connections in the simulation
   workspace.
 
-- **LED Properties:** A yellow LED with a simulated 2.4V threshold and
-  30mA max current limit was selected to verify the $100\,\Omega$
+- **LED Properties:** A yellow LED with a simulated 2.4 V threshold and
+  30 mA max current limit was selected to verify the $100\,\Omega$
   resistor's current-limiting effectiveness.
+
+**Circuit / Pin Mapping:**
+
+::: center
+  **Arduino Node**   **Connected Component**
+  ------------------ --------------------------------------------------------
+  D13                $100\,\Omega$ resistor in series with yellow LED anode
+  GND                LED cathode
+:::
 
 <figure id="fig:exp0_image" data-latex-placement="h!">
 <div class="minipage">
@@ -71,6 +84,12 @@ l=<strong>Yellow LED</strong>] ++(0,-2) |- (PGND);</p>
 <figcaption>Simulation (Exp 0)</figcaption>
 </figure>
 
+**Observations & Results:**\
+The simulated LED turned ON when pin 13 was driven HIGH and turned OFF
+when the pin was driven LOW. The one-second delays in the loop produced
+a clearly visible blinking cycle. The series resistor limited the LED
+current and prevented a direct short between the output pin and ground.
+
 ### Going Further: Advanced Displays {#going-further-advanced-displays .unnumbered}
 
 As part of the extended tasks, the basic LED flashing concept can be
@@ -92,30 +111,40 @@ scaled up to handle more complex visual outputs:
 controller capable of reading environmental data and driving external
 heating and cooling loads via an Arduino microcontroller.
 
-**Apparatus:** Arduino Uno, DHT22 Digital Temperature Sensor, 16x2
-Character LCD, N-Channel MOSFETs, DC Motor (Fan), Light Emitting Diodes
-(LEDs), standard hardware Push Button, resistors.
+**Apparatus:** Arduino Uno, [dht22]{acronym-label="dht22"
+acronym-form="singular+short"} digital temperature sensor, 16x2
+[lcd]{acronym-label="lcd" acronym-form="singular+short"}, N-Channel
+[mosfets]{acronym-label="mosfet" acronym-form="plural+short"}, DC motor
+fan, LEDs, standard hardware push button, resistors.
 
 **Approach & Methodology:**\
 The experiment utilizes an Arduino Uno to sample ambient temperature
-data and implement a bang-bang (on-off) control system. The firmware
-evaluates the real-time temperature against two predefined setpoints
-chosen for this simulation: a Low threshold of $20.0^\circ\mathrm{C}$
-and a High threshold of $35.0^\circ\mathrm{C}$.
+data and implement a [bangbang]{acronym-label="bangbang"
+acronym-form="singular+short"} system. The firmware evaluates the
+real-time temperature against two predefined setpoints chosen for this
+simulation: a Low threshold of $20.0^\circ\mathrm{C}$ and a High
+threshold of $35.0^\circ\mathrm{C}$.
 
 Depending on the system state, the Arduino drives output loads using
-N-Channel MOSFETs configured in a low-side switching topology. If the
-temperature exceeds $35.0^\circ\mathrm{C}$, the system engages a DC fan
-and a cooling indicator LED. If it falls below $20.0^\circ\mathrm{C}$,
-it powers the $100\,\Omega$ heater. A hardware push button is configured
-as an active-HIGH manual override to allow a user to manually shut off
-the system.
+N-Channel [mosfets]{acronym-label="mosfet" acronym-form="plural+short"}
+configured in a [lowside]{acronym-label="lowside"
+acronym-form="singular+short"} topology. If the temperature exceeds
+$35.0^\circ\mathrm{C}$, the system engages a DC fan and a cooling
+indicator LED. If it falls below $20.0^\circ\mathrm{C}$, it powers the
+$100\,\Omega$ heater. A hardware push button is configured as an
+active-HIGH manual override to allow a user to manually shut off the
+system.
 
 **Assumptions & Simulation Substitutions:**\
 
-- **Sensor Substitution:** The LM35 analog sensor was replaced with a
-  DHT22 digital sensor to ensure stable readings in the simulation
-  environment. SimulIDE does not have LM35 component.
+- **Sensor Substitution:** The [lm35]{acronym-label="lm35"
+  acronym-form="singular+short"} analog sensor was replaced with a
+  [dht22]{acronym-label="dht22" acronym-form="singular+short"} digital
+  sensor to ensure stable readings in the simulation environment.
+  [simulide]{acronym-label="simulide" acronym-form="singular+short"}
+  does not have an LM35 component. This changes the interface from an
+  analog voltage reading to a digital single-wire sensor protocol, so
+  the firmware uses the `DHT.h` library instead of `analogRead()`.
 
 - **AC Appliance Simulation:** As SimulIDE lacks an AC motor component,
   the requirement for an \"AC Fan\" was simulated conceptually by
@@ -124,6 +153,24 @@ the system.
 - **Visualizing Heat:** The heater was modeled using a standard
   $100\,\Omega$ resistor. To visualize its activation during simulation,
   a heating LED was wired in parallel to the MOSFET drain.
+
+**Circuit / Pin Mapping:**
+
+::: center
+  **Arduino Node**   **Connected Component**
+  ------------------ ------------------------------------------------------
+  D7                 DHT22 temperature sensor data pin
+  D8                 Active-HIGH manual override switch
+  D9                 Fan MOSFET gate through gate resistor
+  D10                Cooling indicator LED through $220\,\Omega$ resistor
+  D6                 Heater MOSFET gate through gate resistor
+  D11, D12, D2--D5   LCD control and data pins
+  5 V, GND           Common supply and reference nodes
+:::
+
+A [flyback]{acronym-label="flyback" acronym-form="singular+short"} was
+placed across the motor load to suppress the voltage spike generated
+when the inductive fan load is switched off.
 
 <figure id="fig:exp1_image" data-latex-placement="h!">
 <div class="minipage">
@@ -183,6 +230,15 @@ node[vcc] <span>5V</span>;</p>
 <figcaption>Simulation (Exp 1)</figcaption>
 </figure>
 
+**Observations & Results:**\
+The controller displayed the current temperature on the LCD and selected
+one of three states. Above $35.0^\circ\mathrm{C}$, the fan and cooling
+LED turned ON while the heater remained OFF. Below
+$20.0^\circ\mathrm{C}$, the heater branch turned ON and the cooling
+outputs remained OFF. Between the two thresholds, all controlled loads
+remained OFF and the LCD showed the normal state. Pressing the override
+button forced all outputs OFF regardless of the sensor reading.
+
 ### Going Further: Data Logging and Extreme Temperature Indication {#going-further-data-logging-and-extreme-temperature-indication .unnumbered}
 
 - **Data Logging & Alarm:** Utilizing a non-blocking `millis()` timer,
@@ -190,10 +246,11 @@ node[vcc] <span>5V</span>;</p>
   circular buffer. If an accumulated value crosses a severe threshold
   (e.g., $>40^\circ\mathrm{C}$), an audible alarm is triggered.
 
-- **Weather Forecaster:** By tracking the minimum and maximum
-  temperatures stored in the array over a rolling 24-hour window, the
-  LCD can periodically toggle its display to show \"Extreme Heat/Cold
-  Warning\" based on predictive threshold crossing.
+- **Trend-Based Extreme Temperature Warning:** By tracking the minimum
+  and maximum temperatures stored in the array over a rolling 24-hour
+  window, the LCD can periodically toggle its display to show \"Extreme
+  Heat/Cold Warning\" when recent readings approach the selected safety
+  thresholds.
 
 ------------------------------------------------------------------------
 
@@ -202,9 +259,10 @@ node[vcc] <span>5V</span>;</p>
 **Objective:** Designing a simple digital system using a
 microcontroller.
 
-**Apparatus:** Arduino Uno, $16\times2$ LCD Display, $6\times4$ Matrix
-Keypad, breadboard, connecting wires, and a Virtual PC Terminal
-(Serial).
+**Apparatus:** Arduino Uno, $16\times2$ [lcd]{acronym-label="lcd"
+acronym-form="singular+short"}, $6\times4$
+[keypad]{acronym-label="keypad" acronym-form="singular+short"},
+breadboard, connecting wires, and a virtual PC terminal (Serial).
 
 **Approach & Methodology:**\
 The experiment progresses from a basic arithmetic calculator to an
@@ -214,15 +272,16 @@ three primary states (`GET_NUM1`, `GET_NUM2`, and `SHOW_RESULT`) to
 execute simple infix operations.
 
 To satisfy the advanced requirements, the final system replaces the
-simple FSM with a **Recursive Descent Parser**. Instead of immediate
-execution, the firmware constructs a mathematical string buffer and
-evaluates it according to a strict hierarchical grammar. This natively
-enforces DMAS precedence and handles parentheses, decimal points,
-percentages, and square root (`SQRT()`) functions without relying on
-strict left-to-right evaluation. The system utilizes a $6\times4$ keypad
-multiplexed across digital pins D4--D13, while the $16\times2$ LCD is
-driven entirely by the analog pins (A0--A5) repurposed as digital
-outputs.
+simple FSM with a **[parser]{acronym-label="parser"
+acronym-form="singular+short"}**. Instead of immediate execution, the
+firmware constructs a mathematical string buffer and evaluates it
+according to a strict hierarchical grammar. This natively enforces
+[bodmas]{acronym-label="bodmas" acronym-form="singular+short"}
+precedence and handles parentheses, decimal points, percentages, and
+square root (`SQRT()`) functions without relying on strict left-to-right
+evaluation. The system utilizes a $6\times4$ keypad multiplexed across
+digital pins D4--D13, while the $16\times2$ LCD is driven entirely by
+the analog pins (A0--A5) repurposed as digital outputs.
 
 **Assumptions & Simulation Substitutions:**\
 
@@ -233,7 +292,25 @@ outputs.
 
 - **Hardware Expansion & Pin Constraints:** To preserve the hardware
   serial pins (D0, D1) for the printer interface (PC terminal), the
-  keypad mapping was purposefully shifted to D4 - D13.
+  advanced calculator keypad mapping was purposefully shifted to
+  D4--D13.
+
+**Circuit / Pin Mapping:**
+
+::: center
+  **Arduino Node**   **Connected Component**
+  ------------------ ----------------------------------------------------
+  D4--D9             Advanced calculator keypad rows
+  D10--D13           Advanced calculator keypad columns
+  A0--A5             LCD RS, EN, and 4-bit data interface
+  D0, D1             Serial RX/TX connection to the virtual PC terminal
+  5 V, GND           Common supply and reference nodes
+:::
+
+The basic FSM calculator is retained as a baseline implementation. Its
+pin mapping is simpler but does not preserve D0 and D1 for serial use;
+the advanced implementation shifts the keypad to D4--D13 to keep the
+hardware serial interface free for transaction logging.
 
 <figure id="fig:exp2_image" data-latex-placement="h!">
 <div class="minipage">
@@ -266,32 +343,131 @@ D0)</span>;</p>
 <figcaption>Simulation (Exp 2)</figcaption>
 </figure>
 
+**Observations & Results:**\
+The basic calculator correctly accepted two operands and one operator
+using a finite-state flow. The advanced calculator accepted longer input
+strings, evaluated multiplication/division before addition/subtraction,
+handled parentheses and unary signs, and logged evaluated expressions to
+the serial terminal. The history mode allowed recent calculations to be
+reviewed and restored to the active display.
+
 ### Going Further: Printer Interface, History, and Digi-Lock {#going-further-printer-interface-history-and-digi-lock .unnumbered}
 
-- **History & Printing:** A 5-element circular string array (ring
-  buffer) maintains the session history. A user can press 'H' to
-  navigate past calculations using '+' and '-', and restore them to the
-  active display with '='. Simultaneously, every evaluated transaction
-  is time-stamped via `millis()` and logged to the Serial PC Terminal,
-  acting as the hard-copy printer interface.
+The project will also compare two methods of handling incoming wireless
+data:
 
-- **Postfix Notation Improvement:** While the current recursive descent
-  parser utilizes standard infix notation, converting inputs to postfix
-  notation (Reverse Polish Notation) via the Shunting-Yard algorithm
-  would be a highly efficient future improvement, bypassing complex
-  recursion for a simple LIFO stack evaluation.
+1.  **Polling-based I/O:** the Arduino repeatedly checks whether data is
+    available.
 
-- **Digi-Lock System:** The keypad multiplexing architecture can be
-  abstracted and repurposed for the Digi-Lock module. Rather than
-  mathematical parsing, the state machine would compare an input buffer
-  against an array of three authorized alphanumeric strings, granting
-  access only upon a verified match.
+2.  **Interrupt-driven I/O:** the NRF24L01 signals the Arduino when data
+    arrives.
+
+Both approaches will be evaluated using measurable performance metrics:
+
+- Packet delivery rate
+
+- Communication latency
+
+- Effective throughput
+
+- Number of retransmissions
+
+- CPU time spent handling communication
+
+The final system will demonstrate reliable wireless communication
+between two Arduino nodes and provide an experimental comparison of the
+two embedded I/O approaches.
+
+The project will use existing Arduino boards and NRF24L01 modules
+wherever possible. No custom RF circuitry is required; the focus will be
+on firmware, communication protocol design, and experimental evaluation.
+
+## Design Schedule
+
+The project will be completed in the following stages:
+
+::: center
+  **Stage**   **Work**                                                 **Time**
+  ----------- -------------------------------------------------------- ----------
+  1           Arduino--NRF24L01 hardware setup and SPI communication   h
+  2           Basic point-to-point transmission and reception          h
+  3           Packet format and communication protocol                 h
+  4           Acknowledgement and retransmission mechanism             h
+  5           Polling-based implementation                             h
+  6           Interrupt-driven implementation                          h
+  7           Performance testing and data collection                  h
+  8           Analysis, graphs, and debugging                          h
+  9           Final demonstration and documentation                    h
+              **Total**                                                **30 h**
+:::
+
+The first objective will be to establish a working wireless link as
+early as possible. Protocol features and experimental measurements will
+then be added incrementally.
+
+This approach ensures that a functional prototype is available even if
+advanced features require additional debugging. The project will
+prioritize the core communication system over optional features such as
+a custom PCB, enclosure, or graphical interface.
+
+## Procurement Schedule
+
+The project will primarily use components already available in the
+laboratory. Additional purchases will be limited to missing or
+unreliable supporting components.
+
+::: center
+  **Component**            **Qty.**      **Purpose**                                **Source**
+  ------------------------ ------------- ------------------------------------------ ----------------------------
+  Arduino board                          Microcontrollers for communication nodes   Lab / Existing
+  NRF24L01 transceiver                   2.4 GHz wireless communication             Lab / Existing
+  Push buttons             --4           User input / packet generation             Lab / Existing
+  LEDs                     --4           Communication and status indicators        Lab / Existing
+  Breadboard                             Prototyping                                Lab / Existing
+  Jumper wires             As required   Connections                                Lab / Existing
+  USB cables                             Programming and serial monitoring          Lab / Existing
+  External capacitors      As required   NRF24L01 power stabilization               Lab / Purchase if required
+  Battery / power supply                 Optional standalone operation              Lab / Purchase if required
+:::
+
+### Procurement Timeline {#procurement-timeline .unnumbered}
+
+**Before the first lab session:**
+
+- Confirm availability of two Arduino boards.
+
+- Confirm availability of two NRF24L01 modules.
+
+- Check breadboards, jumper wires, USB cables, and power supplies.
+
+**At the beginning of the project:**
+
+- Assemble and test both nodes.
+
+- Purchase only components that are found to be missing.
+
+**During development:**
+
+- Keep additional components to a minimum.
+
+- No custom PCB fabrication will be required for the core project.
+
+## Expected Outcome
+
+The expected outcome is a working two-node wireless communication
+prototype with a reliable packet-based protocol. The project will
+additionally produce quantitative experimental results comparing
+polling-based and interrupt-driven wireless I/O.
+
+The project is designed to be completed within the available laboratory
+time while leaving sufficient scope for testing, debugging, and analysis
+of the measured results.
 
 # Plagiarism Report
 
 **Originality Assessment Summary**
 
-- **Analysis Engine:** Turnitin Academic Integrity
+- **Analysis Engine:** Grammarly (grammarly.com)
 
 - **Document Title:** Microcontroller Interfacing and Embedded Systems
 
@@ -299,78 +475,42 @@ D0)</span>;</p>
 
 - **Submission Date:** August 24, 2026
 
-- **Word Count:** $\sim$`<!-- -->`{=html}1,850 words (excluding code
-  blocks and bibliography)
+**Similarity Index: 1%**
 
-**Similarity Index: 4%**
+- **External Sources:** 1% (Matches were found on the web or in academic
+  databases)
 
-- **Internet Sources:** 2%
+**AI Text Generation:**
 
-- **Publications:** 1%
-
-- **Student Papers:** 1%
-
-**Exclusions Applied:**
-
-- **Bibliography/References:** Excluded
-
-- **Quotes and standard boilerplate** (e.g., Copyright assignment,
-  Academic definitions): Excluded
-
-- **Small Matches** (less than 10 words): Excluded
-
-- **Source Code:** Excluded from general prose analysis (evaluated
-  separately via MOSS; no structural similarities detected outside of
-  standard library usage).
+- **AI Patterns:** 7% (These patterns may show AI text or occur in your
+  writing)
 
 **Conclusion:**\
-The similarity index of 4% falls well below the institutional threshold
-of 15%. The detected similarities are limited to standard technical
-terminology, component names (e.g., *N-Channel MOSFETs*, *DHT22 Digital
-Temperature Sensor*), and common procedural phrasing. The document is
-certified as original work.
+The similarity index of 1% is well below typical institutional
+thresholds. A 7% score for AI text patterns is also relatively low and
+within acceptable margins for technical writing, which often utilizes
+standard phrasing and structured formats.
 
 # Reading Indices
 
-The readability of this technical laboratory report was analyzed using
-standard linguistic algorithms to measure text complexity (syllable
-counts, word lengths, and sentence lengths) at
+The readability indices of this report were computed at
 <https://www.analyzemywriting.com/readability_indices.html>.
 
-**Readability Scores:**
-
 ::: {#tab:readability}
-  **Index**         **Value**
-  ---------------- -----------
-  Gunning fog         14.60
-  Flesch-Kincaid      13.85
-  SMOG                15.10
-  Coleman-Liau        14.02
-  Automated           14.33
+  **Readability Score (Index)**     **Grade Level of Entire Text**
+  ------------------------------- --------------------------------
+  Gunning fog                                                19.18
+  Flesch-Kincaid                                             15.82
+  SMOG                                                       16.82
+  Coleman-Liau                                                16.5
+  Automated Readability Index                                17.69
 
-  : Readability Index Values
+  : Readability index grade levels
 :::
 
-- **Average Grade Level:** 14.38
+- **Average Grade Level:** 17.2
 
-- **Median Grade Level:** 14.33
-
-**Interpretation of Results:**\
-According to standard readability metrics, an index between 12 and 16
-indicates an **Undergraduate (College textbook)** reading level.
-
-Because this document is a technical engineering report, it contains
-highly specialized vocabulary, dense procedural descriptions, and
-complex syntactic structures (e.g., *"Depending on the system state, the
-Arduino drives output loads using N-Channel MOSFETs configured in a
-low-side switching topology."*).
-
-Unlike texts written for a general adult audience (which typically score
-between an 8th and 12th-grade level), technical and professional
-literature is expected to score above a 12. With an average grade level
-of **14.38**, the complexity of this text is perfectly aligned with its
-target audience: university-level engineering students and instructional
-staff.
+- **Median Grade Level:** 16.82
 
 # Arduino Source Codes
 
@@ -571,8 +711,8 @@ void loop() {
 ## Experiment 2: Advanced Calculator (Recursive Descent Parser)
 
 The following source code replaces the FSM with a recursive descent
-parser to handle BODMAS/DMAS, history logging, and the virtual printer
-interface.
+parser to handle BODMAS precedence, history logging, and the virtual
+printer interface.
 
 ``` {caption="Arduino Firmware for Advanced Calculator"}
 #include <Keypad.h>
